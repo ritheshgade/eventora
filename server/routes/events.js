@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const {protect, adminProtect} = require('../middleware/auth');
+const {getAllEvents, getIrlEvents, getEventById, notifyEvent, createEvent, updateEvent, deleteEvent} = require('../controllers/eventcontroller');
+router.get('/', getAllEvents);
+router.get('/irl', getIrlEvents);
+router.get('/:id', getEventById);
+router.post('/:id/notify', protect, notifyEvent);
+router.post('/', protect, adminProtect, createEvent);
+router.put('/:id', protect, adminProtect, updateEvent);
+router.delete('/:id', protect, adminProtect, deleteEvent);
+module.exports = router;
